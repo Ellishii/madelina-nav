@@ -1,0 +1,325 @@
+/* =========================================
+   ПАЛИТРА (НЕОН + ТЕМНОЕ СТЕКЛО)
+========================================= */
+:root {
+    --primary: #8b5cf6; /* Неоновый фиолетовый */
+    --accent: #06b6d4;  /* Кибер-циан */
+    --neon-pink: #d946ef; /* Яркий розовый для маршрута */
+    --bg-color: #0f172a;
+    --text-light: #f8fafc;
+    --text-dim: #94a3b8;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--text-light);
+    height: 100vh;
+    overflow: hidden;
+    /* МАГИЯ: Анимированный градиентный фон */
+    background: linear-gradient(-45deg, #0f172a, #2e1065, #083344, #0f172a);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.app-wrapper { display: flex; height: 100vh; }
+
+/* =========================================
+   САЙДБАР (Эффект матового стекла)
+========================================= */
+.sidebar {
+    width: 280px;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    box-shadow: 5px 0 30px rgba(0,0,0,0.5);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 50px;
+    color: #fff;
+    text-shadow: 0 0 15px var(--primary);
+}
+
+.logo span { 
+    color: var(--accent); 
+    text-shadow: 0 0 15px var(--accent); 
+}
+
+.menu-group p {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 30px 0 15px;
+    color: var(--text-dim);
+}
+
+.btn-nav {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-light);
+    cursor: pointer;
+    text-align: left;
+    transition: 0.3s;
+    font-weight: 500;
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-nav:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+    border-color: var(--accent);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
+.btn-nav.active {
+    background: linear-gradient(90deg, var(--primary), #6d28d9);
+    color: white;
+    border: none;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+}
+
+/* =========================================
+   ОСНОВНОЙ КОНТЕНТ И ШАПКА ПОИСКА
+========================================= */
+.content { flex: 1; display: flex; flex-direction: column; }
+
+.top-header {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+#user-status {
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+.search-wrap {
+    display: flex;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 16px;
+    padding: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+input {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    color: #fff;
+    width: 280px;
+    outline: none;
+    font-size: 14px;
+}
+
+input::placeholder { color: #64748b; }
+
+.search-wrap button {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 800;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.search-wrap button:hover {
+    background: #fff;
+    box-shadow: 0 0 20px var(--accent);
+}
+
+/* =========================================
+   КАРТА (Остается светлой, чтобы схема не терялась)
+========================================= */
+.map-area {
+    padding: 20px 40px 40px;
+    overflow-y: auto;
+    text-align: center;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.map-card {
+    background: rgba(255, 255, 255, 0.92); 
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 92, 246, 0.2);
+    display: inline-block;
+    min-width: 90%;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+#map-title {
+    color: #fff;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.room {
+    fill: #f8fafc;
+    stroke: #94a3b8;
+    stroke-width: 1.5;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.room:hover {
+    fill: #e0e7ff;
+    stroke: var(--primary);
+}
+
+/* Эффект найденной аудитории - Пульсирующий неон */
+.highlight {
+    fill: #fdf4ff !important;
+    stroke: var(--neon-pink) !important;
+    stroke-width: 3px;
+    animation: neonPulse 1.5s infinite;
+}
+
+@keyframes neonPulse {
+    0% { filter: drop-shadow(0 0 5px var(--neon-pink)); }
+    50% { filter: drop-shadow(0 0 15px var(--neon-pink)); }
+    100% { filter: drop-shadow(0 0 5px var(--neon-pink)); }
+}
+
+.label {
+    fill: #1e293b;
+    font-size: 14px;
+    font-weight: 800;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.label-small {
+    fill: #475569;
+    font-size: 10px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* Быстрая лазерная линия маршрута */
+.nav-path {
+    stroke: var(--neon-pink);
+    stroke-width: 5;
+    stroke-dasharray: 12;
+    fill: none;
+    filter: drop-shadow(0 0 6px var(--neon-pink));
+    animation: dash 1s linear infinite; 
+}
+
+@keyframes dash { to { stroke-dashoffset: -24; } }
+
+/* =========================================
+   ВСПЛЫВАЮЩАЯ КАРТОЧКА (ТЕМНАЯ И СТИЛЬНАЯ)
+========================================= */
+.info-panel {
+    position: fixed;
+    bottom: 30px;
+    right: 40px;
+    width: 340px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 20px rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-top: 5px solid var(--accent);
+    transform: translateY(150%);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+    color: #fff;
+    text-align: left;
+}
+
+.info-panel.active { transform: translateY(0); }
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.info-header h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.3;
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.info-header button {
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: var(--text-dim);
+    margin-top: -5px;
+    transition: 0.2s;
+}
+
+.info-header button:hover { 
+    color: var(--neon-pink); 
+    text-shadow: 0 0 10px var(--neon-pink); 
+}
+
+#info-text {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #cbd5e1;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    margin-right: 8px;
+    color: #fff;
+    font-weight: 600;
+}

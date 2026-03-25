@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MADELINA | Smart Navigate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="logo">MADELINA<span>NAV</span></div>
+            <div class="menu-group">
+                <p>Выбор корпуса</p>
+                <button class="btn-nav active" id="btn-A" onclick="changeBlock('A')">Корпус А</button>
+                <button class="btn-nav" id="btn-B" onclick="changeBlock('B')">Корпус Б</button>
+            </div>
+            <div class="menu-group">
+                <p>Уровень</p>
+                <div id="floor-buttons"></div>
+            </div>
+        </aside>
+        
+        <main class="content">
+            <header class="top-header">
+                <div id="user-status">⚡️ Система активна. Введите номер или название.</div>
+                <div class="search-wrap">
+                    <input type="text" id="searchInput" placeholder="Напр: 301, Грация, Психология...">
+                    <button onclick="searchRoom()">НАЙТИ</button>
+                </div>
+            </header>
+            
+            <div class="map-area">
+                <h2 id="map-title">Загрузка...</h2>
+                <div id="map-display" class="map-card"></div>
+            </div>
+
+            <div id="room-info-card" class="info-panel">
+                <div class="info-header">
+                    <h3 id="info-title">Аудитория</h3>
+                    <button onclick="closeInfo()">×</button>
+                </div>
+                <div class="info-body">
+                    <p id="info-text">Описание...</p>
+                    <div id="info-details">
+                        <span class="badge">Блок: <b id="info-block">-</b></span>
+                        <span class="badge">Этаж: <b id="info-floor">-</b></span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html> 
